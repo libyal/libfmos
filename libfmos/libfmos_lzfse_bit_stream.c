@@ -110,7 +110,12 @@ int libfmos_lzfse_bit_stream_initialize(
 		 "%s: unable to clear bit stream.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *bit_stream );
+
+		*bit_stream = NULL;
+
+		return( -1 );
 	}
 	( *bit_stream )->byte_stream        = byte_stream;
 	( *bit_stream )->byte_stream_size   = byte_stream_size;
@@ -160,7 +165,7 @@ int libfmos_lzfse_bit_stream_free(
 }
 
 /* Retrieves a value from the bit stream
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_bit_stream_get_value(
      libfmos_lzfse_bit_stream_t *bit_stream,

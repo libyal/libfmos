@@ -87,7 +87,12 @@ int libfmos_lzfse_decoder_initialize(
 		 "%s: unable to clear decoder.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *decoder );
+
+		*decoder = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

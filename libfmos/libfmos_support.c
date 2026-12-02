@@ -22,8 +22,6 @@
 #include <common.h>
 #include <types.h>
 
-#include <stdio.h>
-
 #include "libfmos_definitions.h"
 #include "libfmos_support.h"
 

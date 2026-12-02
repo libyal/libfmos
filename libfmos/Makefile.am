@@ -13,8 +13,8 @@ libfmos_la_SOURCES = \
 	libfmos.c \
 	libfmos_adc.c libfmos_adc.h \
 	libfmos_definitions.h \
-	libfmos_extern.h \
 	libfmos_error.c libfmos_error.h \
+	libfmos_extern.h \
 	libfmos_libcerror.h \
 	libfmos_libcnotify.h \
 	libfmos_lzfse.c libfmos_lzfse.h \
@@ -35,9 +35,9 @@ libfmos_la_LIBADD = \
 libfmos_la_LDFLAGS = -no-undefined -version-info 1:0:0
 
 EXTRA_DIST = \
-	libfmos_definitions.h.in \
 	libfmos.rc \
-	libfmos.rc.in
+	libfmos.rc.in \
+	libfmos_definitions.h.in
 
 DISTCLEANFILES = \
 	libfmos_definitions.h \

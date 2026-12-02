@@ -27,6 +27,44 @@
 #include <stdlib.h>
 #endif
 
+#if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) && !defined( __clang__ ) && !defined( __CYGWIN__ ) && !defined( __SANITIZE_ADDRESS__ )
+#define __USE_GNU
+#include <dlfcn.h>
+#undef __USE_GNU
+
+#define HAVE_FMOS_TEST_FCLOSE		1
+
+static int (*fmos_test_real_fclose)(FILE *)      = NULL;
+static int fmos_test_fclose_attempts_before_fail = -1;
+
+/* Custom fclose for testing error cases
+ * Returns 0 if successful or EOF on error
+ */
+int fclose(
+     FILE *stream )
+{
+	if( fmos_test_real_fclose == NULL )
+	{
+		fmos_test_real_fclose = dlsym(
+		                         RTLD_NEXT,
+		                         "fclose" );
+	}
+	if( fmos_test_fclose_attempts_before_fail == 0 )
+	{
+		fmos_test_fclose_attempts_before_fail = -1;
+
+		return( EOF );
+	}
+	else if( fmos_test_fclose_attempts_before_fail > 0 )
+	{
+		fmos_test_fclose_attempts_before_fail--;
+	}
+	return( fmos_test_real_fclose(
+	         stream ) );
+}
+
+#endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) && !defined( __clang__ ) && !defined( __CYGWIN__ ) && !defined( __SANITIZE_ADDRESS__ ) */
+
 #include "fmos_test_libcerror.h"
 #include "fmos_test_libfmos.h"
 #include "fmos_test_macros.h"
@@ -40,6 +78,9 @@ int fmos_test_notify_set_verbose(
 {
 	/* Test invocation of function only
 	 */
+	libfmos_notify_set_verbose(
+	 1 );
+
 	libfmos_notify_set_verbose(
 	 0 );
 
@@ -72,7 +113,52 @@ int fmos_test_notify_set_stream(
 
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_set failure */
+#if defined( HAVE_FMOS_TEST_FCLOSE )
+	result = libfmos_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FMOS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fmos_test_fclose_attempts_before_fail = 0;
+
+	result = libfmos_notify_set_stream(
+	          NULL,
+	          &error );
+
+	fmos_test_fclose_attempts_before_fail = -1;
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FMOS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfmos_notify_stream_close(
+	          &error );
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FMOS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( HAVE_FMOS_TEST_FCLOSE ) */
 
 	return( 1 );
 
@@ -177,7 +263,51 @@ int fmos_test_notify_stream_close(
 
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_close failure */
+#if defined( HAVE_FMOS_TEST_FCLOSE )
+	result = libfmos_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FMOS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fmos_test_fclose_attempts_before_fail = 0;
+
+	result = libfmos_notify_stream_close(
+	          &error );
+
+	fmos_test_fclose_attempts_before_fail = -1;
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FMOS_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfmos_notify_stream_close(
+	          &error );
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FMOS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( HAVE_FMOS_TEST_FCLOSE ) */
 
 	return( 1 );
 
@@ -207,19 +337,19 @@ int main(
 
 	FMOS_TEST_RUN(
 	 "libfmos_notify_set_verbose",
-	 fmos_test_notify_set_verbose )
+	 fmos_test_notify_set_verbose );
 
 	FMOS_TEST_RUN(
 	 "libfmos_notify_set_stream",
-	 fmos_test_notify_set_stream )
+	 fmos_test_notify_set_stream );
 
 	FMOS_TEST_RUN(
 	 "libfmos_notify_stream_open",
-	 fmos_test_notify_stream_open )
+	 fmos_test_notify_stream_open );
 
 	FMOS_TEST_RUN(
 	 "libfmos_notify_stream_close",
-	 fmos_test_notify_stream_close )
+	 fmos_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 

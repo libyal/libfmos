@@ -20,10 +20,10 @@ DPKG_FILES = \
 	dpkg/compat \
 	dpkg/control \
 	dpkg/copyright \
-	dpkg/rules \
 	dpkg/libfmos.install \
 	dpkg/libfmos-dev.install \
 	dpkg/libfmos-python3.install \
+	dpkg/rules \
 	dpkg/source/format
 
 GETTEXT_FILES = \
@@ -55,9 +55,9 @@ DISTCLEANFILES = \
 	config.log \
 	libfmos.pc \
 	libfmos.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

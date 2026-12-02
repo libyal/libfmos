@@ -77,7 +77,7 @@ int libfmos_error_sprint(
  */
 int libfmos_error_backtrace_fprint(
      libfmos_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

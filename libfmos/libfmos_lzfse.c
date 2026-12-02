@@ -33,12 +33,12 @@
 #include "libfmos_lzvn.h"
 
 const uint8_t libfmos_lzfse_frequency_number_of_bits_table[ 32 ] = {
-      2, 3, 2, 5, 2, 3, 2, 8, 2, 3, 2, 5, 2, 3, 2, 14,
-      2, 3, 2, 5, 2, 3, 2, 8, 2, 3, 2, 5, 2, 3, 2, 14 };
+	2, 3, 2, 5, 2, 3, 2, 8, 2, 3, 2, 5, 2, 3, 2, 14,
+	2, 3, 2, 5, 2, 3, 2, 8, 2, 3, 2, 5, 2, 3, 2, 14 };
 
 const uint16_t libfmos_lzfse_frequency_value_table[ 32 ] = {
-      0, 2, 1, 4, 0, 3, 1, 0xffff, 0, 2, 1, 5, 0, 3, 1, 0xffff,
-      0, 2, 1, 6, 0, 3, 1, 0xffff, 0, 2, 1, 7, 0, 3, 1, 0xffff };
+	0, 2, 1, 4, 0, 3, 1, 0xffff, 0, 2, 1, 5, 0, 3, 1, 0xffff,
+	0, 2, 1, 6, 0, 3, 1, 0xffff, 0, 2, 1, 7, 0, 3, 1, 0xffff };
 
 const uint8_t libfmos_lzfse_d_value_bits_table[ LIBFMOS_LZFSE_NUMBER_OF_D_VALUE_SYMBOLS ] = {
 	0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3,
@@ -48,9 +48,9 @@ const uint8_t libfmos_lzfse_d_value_bits_table[ LIBFMOS_LZFSE_NUMBER_OF_D_VALUE_
 
 const int32_t libfmos_lzfse_d_value_base_table[ LIBFMOS_LZFSE_NUMBER_OF_D_VALUE_SYMBOLS ] = {
 	0, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 28, 36, 44, 52,
-       	60, 76, 92, 108, 124, 156, 188, 220, 252, 316, 380, 444, 508, 636, 764, 892,
-       	1020, 1276, 1532, 1788, 2044, 2556, 3068, 3580, 4092, 5116, 6140, 7164, 8188, 10236, 12284, 14332,
-       	16380, 20476, 24572, 28668, 32764, 40956, 49148, 57340, 65532, 81916, 98300, 114684, 131068, 163836, 196604, 229372 };
+	60, 76, 92, 108, 124, 156, 188, 220, 252, 316, 380, 444, 508, 636, 764, 892,
+	1020, 1276, 1532, 1788, 2044, 2556, 3068, 3580, 4092, 5116, 6140, 7164, 8188, 10236, 12284, 14332,
+	16380, 20476, 24572, 28668, 32764, 40956, 49148, 57340, 65532, 81916, 98300, 114684, 131068, 163836, 196604, 229372 };
 
 const uint8_t libfmos_lzfse_l_value_bits_table[ LIBFMOS_LZFSE_NUMBER_OF_L_VALUE_SYMBOLS ] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -58,23 +58,26 @@ const uint8_t libfmos_lzfse_l_value_bits_table[ LIBFMOS_LZFSE_NUMBER_OF_L_VALUE_
 
 const int32_t libfmos_lzfse_l_value_base_table[ LIBFMOS_LZFSE_NUMBER_OF_L_VALUE_SYMBOLS ] = {
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-       	16, 20, 28, 60 };
+	16, 20, 28, 60 };
 
 const uint8_t libfmos_lzfse_m_value_bits_table[ LIBFMOS_LZFSE_NUMBER_OF_M_VALUE_SYMBOLS ] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-       	3, 5, 8, 11 };
+	3, 5, 8, 11 };
 
 const int32_t libfmos_lzfse_m_value_base_table[ LIBFMOS_LZFSE_NUMBER_OF_M_VALUE_SYMBOLS ] = {
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-       	16, 24, 56, 312 };
+	16, 24, 56, 312 };
 
 #if defined( _MSC_VER )
 #if defined( _M_ARM ) || defined( _M_ARM64 )
 #define libfmos_lzfse_count_leading_zeros( value, result ) \
 	result = 32; \
-	if ( value > 0 ) { \
+	if( value > 0 ) \
+	{ \
 		unsigned long bit_index = 0; \
-		_BitScanReverse( &bit_index, (unsigned int) value ); \
+		_BitScanReverse( \
+		 &bit_index, \
+		 (unsigned int) value ); \
 		result -= bit_index + 1; \
 	}
 #else
@@ -87,7 +90,7 @@ const int32_t libfmos_lzfse_m_value_base_table[ LIBFMOS_LZFSE_NUMBER_OF_M_VALUE_
 #endif /* defined( _MSC_VER ) */
 
 /* Builds a decoder table
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_build_decoder_table(
      int number_of_states,
@@ -101,8 +104,8 @@ int libfmos_lzfse_build_decoder_table(
 	uint16_t symbol                              = 0;
 	int16_t delta                                = 0;
 	int base_decoder_weight                      = 0;
-	int decoder_weight                           = 0;
 	int decoder_table_index                      = 0;
+	int decoder_weight                           = 0;
 	int frequency                                = 0;
 	int number_of_bits                           = 0;
 	int number_of_leading_zeros                  = 0;
@@ -204,7 +207,7 @@ int libfmos_lzfse_build_decoder_table(
 }
 
 /* Builds a value decoder table
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_build_value_decoder_table(
      int number_of_states,
@@ -222,8 +225,8 @@ int libfmos_lzfse_build_value_decoder_table(
 	int16_t delta                                            = 0;
 	uint8_t value_bits                                       = 0;
 	int base_decoder_weight                                  = 0;
-	int decoder_weight                                       = 0;
 	int decoder_table_index                                  = 0;
+	int decoder_weight                                       = 0;
 	int frequency                                            = 0;
 	int number_of_bits                                       = 0;
 	int number_of_leading_zeros                              = 0;
@@ -317,7 +320,7 @@ int libfmos_lzfse_build_value_decoder_table(
 		 frequency,
 		 number_of_bits );
 
-	        number_of_bits -= number_of_leading_zeros;
+		number_of_bits -= number_of_leading_zeros;
 
 		base_decoder_weight = ( ( 2 * number_of_states ) >> number_of_bits ) - frequency;
 
@@ -352,7 +355,7 @@ int libfmos_lzfse_build_value_decoder_table(
 }
 
 /* Reads a LZFSE compressed block header with uncompressed tables (version 1)
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_block_v1_header(
      libfmos_lzfse_decoder_t *decoder,
@@ -625,7 +628,7 @@ int libfmos_lzfse_read_block_v1_header(
 }
 
 /* Reads a LZFSE compressed block header with compressed tables (version 2)
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_block_v2_header(
      libfmos_lzfse_decoder_t *decoder,
@@ -925,7 +928,7 @@ int libfmos_lzfse_read_block_v2_header(
 }
 
 /* Reads a compressed frequency table bit stream
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_compressed_frequency_table(
      const uint8_t *compressed_data,
@@ -1010,7 +1013,7 @@ int libfmos_lzfse_read_compressed_frequency_table(
 }
 
 /* Reads a LZFSE compressed block
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_block(
      libfmos_lzfse_decoder_t *decoder,
@@ -1025,8 +1028,8 @@ int libfmos_lzfse_read_block(
 	uint8_t literal_values[ LIBFMOS_LZFSE_LITERALS_PER_BLOCK + 64 ];
 
 	libfmos_lzfse_bit_stream_t *bit_stream = NULL;
-	static char *function                   = "libfmos_lzfse_read_block";
-	size_t safe_compressed_data_offset      = 0;
+	static char *function                  = "libfmos_lzfse_read_block";
+	size_t safe_compressed_data_offset     = 0;
 
 	if( decoder == NULL )
 	{
@@ -1068,6 +1071,39 @@ int libfmos_lzfse_read_block(
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
 		 "%s: invalid compressed offset.",
+		 function );
+
+		return( -1 );
+	}
+	if( uncompressed_data == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid uncompressed data.",
+		 function );
+
+		return( -1 );
+	}
+	if( uncompressed_data_size > (size_t) SSIZE_MAX )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_EXCEEDS_MAXIMUM,
+		 "%s: invalid uncompressed data size value exceeds maximum.",
+		 function );
+
+		return( -1 );
+	}
+	if( uncompressed_data_offset == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid uncompressed data offset.",
 		 function );
 
 		return( -1 );
@@ -1220,7 +1256,7 @@ on_error:
 }
 
 /* Reads literal values
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_literal_values(
      libfmos_lzfse_decoder_t *decoder,
@@ -1232,8 +1268,8 @@ int libfmos_lzfse_read_literal_values(
 
 	libfmos_lzfse_decoder_entry_t *decoder_entry = NULL;
 	static char *function                        = "libfmos_lzfse_read_literal_values";
-	uint32_t value_32bit                         = 0;
 	uint32_t literal_value_index                 = 0;
+	uint32_t value_32bit                         = 0;
 	int32_t literal_state                        = 0;
 	uint8_t literal_decoder_index                = 0;
 
@@ -1255,6 +1291,17 @@ int libfmos_lzfse_read_literal_values(
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
 		 "%s: invalid decoder - number of literals value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
+	if( bit_stream == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid bit stream.",
 		 function );
 
 		return( -1 );
@@ -1382,7 +1429,7 @@ int libfmos_lzfse_read_literal_values(
 }
 
 /* Reads L, M, D values
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_read_lmd_values(
      libfmos_lzfse_decoder_t *decoder,
@@ -1395,8 +1442,8 @@ int libfmos_lzfse_read_lmd_values(
 {
 	libfmos_lzfse_value_decoder_entry_t *value_decoder_entry = NULL;
 	static char *function                                    = "libfmos_lzfse_read_lmd_values";
-	size_t safe_uncompressed_data_offset                     = 0;
 	size_t remaining_uncompressed_data_size                  = 0;
+	size_t safe_uncompressed_data_offset                     = 0;
 	uint32_t lmd_value_index                                 = 0;
 	uint32_t value_32bit                                     = 0;
 	int32_t d_value                                          = -1;
@@ -1417,6 +1464,28 @@ int libfmos_lzfse_read_lmd_values(
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
 		 "%s: invalid decoder.",
+		 function );
+
+		return( -1 );
+	}
+	if( decoder->number_of_literals > (uint32_t) ( LIBFMOS_LZFSE_LITERALS_PER_BLOCK + 64 ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid decoder - number of literals value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
+	if( bit_stream == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid bit stream.",
 		 function );
 
 		return( -1 );
@@ -1671,8 +1740,8 @@ int libfmos_lzfse_read_lmd_values(
 		}
 		if( ( l_value < 0 )
 		 || ( l_value > (int32_t) remaining_uncompressed_data_size )
-		 || ( l_value >= ( LIBFMOS_LZFSE_LITERALS_PER_BLOCK + 64 ) )
-		 || ( literal_value_index > ( ( LIBFMOS_LZFSE_LITERALS_PER_BLOCK + 64 ) - l_value ) ) )
+		 || ( (uint32_t) l_value > decoder->number_of_literals )
+		 || ( (uint32_t) literal_value_index > ( decoder->number_of_literals - (uint32_t) l_value ) ) )
 		{
 			libcerror_error_set(
 			 error,
@@ -1752,7 +1821,7 @@ int libfmos_lzfse_read_lmd_values(
 }
 
 /* Decompresses LZFSE compressed data
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzfse_decompress(
      const uint8_t *compressed_data,
@@ -1975,7 +2044,8 @@ int libfmos_lzfse_decompress(
 			 uncompressed_block_size );
 		}
 #endif
-/* TODO check if uncompressed data is sufficiently large and error if not */
+		/* TODO check if uncompressed data is sufficiently large and error if not
+		 */
 
 		switch( block_marker )
 		{

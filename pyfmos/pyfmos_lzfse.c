@@ -22,17 +22,18 @@
 #include <common.h>
 #include <types.h>
 
-#include "pyfmos_lzfse.h"
 #include "pyfmos_error.h"
 #include "pyfmos_libcerror.h"
 #include "pyfmos_libfmos.h"
+#include "pyfmos_lzfse.h"
 #include "pyfmos_python.h"
+#include "pyfmos_unused.h"
 
 /* Decompresses data using LZFSE compression
  * Returns a Python object if successful or NULL on error
  */
 PyObject *pyfmos_lzfse_decompress(
-           PyObject *self,
+           PyObject *self PYFMOS_ATTRIBUTE_UNUSED,
            PyObject *arguments,
            PyObject *keywords )
 {
@@ -45,8 +46,10 @@ PyObject *pyfmos_lzfse_decompress(
 	char *uncompressed_data                   = NULL;
 	Py_ssize_t compressed_data_size           = 0;
 	size_t safe_uncompressed_data_size        = 0;
-	int uncompressed_data_size                = 0;
 	int result                                = 0;
+	int uncompressed_data_size                = 0;
+
+	PYFMOS_UNREFERENCED_PARAMETER( self )
 
 	if( PyArg_ParseTupleAndKeywords(
 	     arguments,
@@ -78,7 +81,8 @@ PyObject *pyfmos_lzfse_decompress(
 
 		return( NULL );
 	}
-/* TODO allow uncompressed_data_size to be 0 and estimate uncompressed data size */
+	/* TODO allow uncompressed_data_size to be 0 and estimate uncompressed data size
+	 */
 
 #if PY_MAJOR_VERSION >= 3
 	compressed_data = PyBytes_AsString(

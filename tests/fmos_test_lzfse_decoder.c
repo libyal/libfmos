@@ -20,8 +20,8 @@
  */
 
 #include <common.h>
-#include <memory.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -31,6 +31,7 @@
 #include "fmos_test_libcerror.h"
 #include "fmos_test_libcnotify.h"
 #include "fmos_test_macros.h"
+#include "fmos_test_memory.h"
 #include "fmos_test_unused.h"
 
 #include "../libfmos/libfmos_lzfse_decoder.h"
@@ -213,7 +214,7 @@ int fmos_test_lzfse_decoder_initialize(
 			 &error );
 		}
 	}
-#endif /* defined( HAVE_MODI_TEST_MEMORY ) */
+#endif /* defined( HAVE_FMOS_TEST_MEMORY ) */
 
 	return( 1 );
 
@@ -238,8 +239,24 @@ on_error:
 int fmos_test_lzfse_decoder_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libfmos_lzfse_decoder_t *decoder = NULL;
+	libcerror_error_t *error         = NULL;
+	int result                       = 0;
+
+	/* Test regular cases
+	 */
+	result = libfmos_lzfse_decoder_free(
+	          &decoder,
+	          &error );
+
+	FMOS_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FMOS_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */

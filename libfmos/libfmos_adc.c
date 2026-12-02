@@ -28,7 +28,7 @@
 #include "libfmos_libcnotify.h"
 
 /* Decompresses ADC compressed data
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_adc_decompress(
      const uint8_t *compressed_data,

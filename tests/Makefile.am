@@ -39,6 +39,7 @@ fmos_test_adc_SOURCES = \
 	fmos_test_libcnotify.h \
 	fmos_test_libfmos.h \
 	fmos_test_macros.h \
+	fmos_test_memory.c fmos_test_memory.h \
 	fmos_test_unused.h
 
 fmos_test_adc_LDADD = \
@@ -56,11 +57,12 @@ fmos_test_error_LDADD = \
 	../libfmos/libfmos.la
 
 fmos_test_lzfse_SOURCES = \
-	fmos_test_lzfse.c \
 	fmos_test_libcerror.h \
 	fmos_test_libcnotify.h \
 	fmos_test_libfmos.h \
+	fmos_test_lzfse.c \
 	fmos_test_macros.h \
+	fmos_test_memory.c fmos_test_memory.h \
 	fmos_test_unused.h
 
 fmos_test_lzfse_LDADD = \
@@ -69,11 +71,12 @@ fmos_test_lzfse_LDADD = \
 	@LIBCERROR_LIBADD@
 
 fmos_test_lzfse_bit_stream_SOURCES = \
-	fmos_test_lzfse_bit_stream.c \
 	fmos_test_libcerror.h \
 	fmos_test_libcnotify.h \
 	fmos_test_libfmos.h \
+	fmos_test_lzfse_bit_stream.c \
 	fmos_test_macros.h \
+	fmos_test_memory.c fmos_test_memory.h \
 	fmos_test_unused.h
 
 fmos_test_lzfse_bit_stream_LDADD = \
@@ -82,11 +85,12 @@ fmos_test_lzfse_bit_stream_LDADD = \
 	@LIBCERROR_LIBADD@
 
 fmos_test_lzfse_decoder_SOURCES = \
-	fmos_test_lzfse_decoder.c \
 	fmos_test_libcerror.h \
 	fmos_test_libcnotify.h \
 	fmos_test_libfmos.h \
+	fmos_test_lzfse_decoder.c \
 	fmos_test_macros.h \
+	fmos_test_memory.c fmos_test_memory.h \
 	fmos_test_unused.h
 
 fmos_test_lzfse_decoder_LDADD = \
@@ -95,11 +99,12 @@ fmos_test_lzfse_decoder_LDADD = \
 	@LIBCERROR_LIBADD@
 
 fmos_test_lzvn_SOURCES = \
-	fmos_test_lzvn.c \
 	fmos_test_libcerror.h \
 	fmos_test_libcnotify.h \
 	fmos_test_libfmos.h \
+	fmos_test_lzvn.c \
 	fmos_test_macros.h \
+	fmos_test_memory.c fmos_test_memory.h \
 	fmos_test_unused.h
 
 fmos_test_lzvn_LDADD = \

@@ -39,7 +39,7 @@ enum LIBFMOS_LZVN_OPPCODE_TYPES
 	LIBFMOS_LZVN_OPPCODE_TYPE_LITERAL_SMALL,
 	LIBFMOS_LZVN_OPPCODE_TYPE_MATCH_LARGE,
 	LIBFMOS_LZVN_OPPCODE_TYPE_MATCH_SMALL,
-	LIBFMOS_LZVN_OPPCODE_TYPE_NONE,
+	LIBFMOS_LZVN_OPPCODE_TYPE_NONE
 };
 
 /* Lookup table to map an oppcode to its type
@@ -319,7 +319,7 @@ uint8_t libfmos_lzvn_oppcode_types[ 256 ] = {
 };
 
 /* Decompresses LZVN compressed data
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 int libfmos_lzvn_decompress(
      const uint8_t *compressed_data,

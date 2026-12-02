@@ -1427,6 +1427,12 @@ class LZFSEFunctionsTests(unittest.TestCase):
         )
         self.assertEqual(uncompressed_data, self._UNCOMPRESSED_DATA)
 
+        with self.assertRaises(ValueError):
+            pyfmos.lzfse_decompress(self._COMPRESSED_DATA, uncompressed_data_size=-1)
+
+        with self.assertRaises(IOError):
+            pyfmos.lzfse_decompress(b"invalid", uncompressed_data_size=16)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

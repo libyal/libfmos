@@ -47,6 +47,12 @@ class LZVNFunctionsTests(unittest.TestCase):
         )
         self.assertEqual(uncompressed_data, self._UNCOMPRESSED_DATA)
 
+        with self.assertRaises(ValueError):
+            pyfmos.lzvn_decompress(self._COMPRESSED_DATA, uncompressed_data_size=-1)
+
+        with self.assertRaises(IOError):
+            pyfmos.lzvn_decompress(b"\x70", uncompressed_data_size=32)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

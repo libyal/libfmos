@@ -129,7 +129,7 @@ int libfmos_error_backtrace_sprint(
  * ------------------------------------------------------------------------- */
 
 /* Decompresses data using ADC compression
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 LIBFMOS_EXTERN \
 int libfmos_adc_decompress(
@@ -144,7 +144,7 @@ int libfmos_adc_decompress(
  * ------------------------------------------------------------------------- */
 
 /* Decompresses data using LZFSE compression
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 LIBFMOS_EXTERN \
 int libfmos_lzfse_decompress(
@@ -159,7 +159,7 @@ int libfmos_lzfse_decompress(
  * ------------------------------------------------------------------------- */
 
 /* Decompresses data using LZVN compression
- * Returns 1 on success or -1 on error
+ * Returns 1 if successful or -1 on error
  */
 LIBFMOS_EXTERN \
 int libfmos_lzvn_decompress(

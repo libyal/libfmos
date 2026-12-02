@@ -35,11 +35,13 @@
  */
 #if defined( HAVE_DEBUG_OUTPUT ) && !defined( WINAPI )
 
-/* TODO */
+/* TODO
+ */
 
 #else
 
-/* TODO */
+/* TODO
+ */
 
 #endif /* defined( HAVE_DEBUG_OUTPUT ) && !defined( WINAPI ) */
 
