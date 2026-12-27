@@ -241,7 +241,7 @@ int fmos_test_adc_decompress(
 	 result,
 	 0 );
 
-	/* Test regular cases - uncompressed data smaller than compresssed data
+	/* Test regular cases - uncompressed data smaller than compressed data
 	 */
 	uncompressed_data_size = 4;
 

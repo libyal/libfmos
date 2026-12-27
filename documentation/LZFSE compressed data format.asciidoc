@@ -67,7 +67,7 @@ LZFSE compressed data stream consist of:
 
 == LZFSE block
 
-A LZFSE block is variable of size and consits of:
+A LZFSE block is variable of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
@@ -92,7 +92,7 @@ A LZFSE block is variable of size and consits of:
 
 === End-of-stream block
 
-An end-of-stream block is 4 bytes of size and consits of:
+An end-of-stream block is 4 bytes of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
@@ -103,7 +103,7 @@ An end-of-stream block is 4 bytes of size and consits of:
 
 === Uncompressed block
 
-An uncompressed block is variable of size and consits of:
+An uncompressed block is variable of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
@@ -118,7 +118,7 @@ An uncompressed block is variable of size and consits of:
 === LZFSE compressed block with uncompressed tables
 
 A LZFSE compressed block with uncompressed tables (lzfse_compressed_block_header_v1)
-is variable of size and consits of:
+is variable of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
@@ -151,7 +151,7 @@ See section: <<lzfse_frequency_table,LZFSE frequency table>>
 === LZFSE compressed block with compressed tables
 
 A LZFSE compressed block with compressed tables (lzfse_compressed_block_header_v2)
-is variable of size and consits of:
+is variable of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
@@ -191,7 +191,7 @@ If the block header size is 32 the block does not contain frequency tables.
 
 === LZVN compressed block
 
-A LZVN compressed block is variable of size and consits of:
+A LZVN compressed block is variable of size and consists of:
 
 [cols="1,1,1,5",options="header"]
 |===
