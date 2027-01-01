@@ -1,7 +1,7 @@
 /*
  * Byte stream functions
  *
- * Copyright (C) 2019-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2019-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
